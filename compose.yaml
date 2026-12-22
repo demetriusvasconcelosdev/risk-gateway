@@ -1,4 +1,11 @@
 services:
+  db:
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: localdemo
+      POSTGRES_DB: lab
+    ports: ["127.0.0.1:15432:5432"]
   broker:
     image: docker.io/apache/kafka:3.9.1
     ports: ["127.0.0.1:9092:9092"]

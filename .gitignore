@@ -13,3 +13,12 @@ data/
 *.tfstate*
 *.tfvars
 *.tfplan
+.next/
+dist/
+bin/
+*.tsbuildinfo
+coverage/
+bin/
+.gradle/
+build/
+*.class

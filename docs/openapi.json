@@ -1,268 +1,201 @@
 {
-    "openapi": "3.1.0",
-    "info": {
-        "title": "Radar • Pagamentos",
-        "version": "1.0.0"
-    },
-    "paths": {
-        "/health": {
-            "get": {
-                "tags": [
-                    "Operação"
-                ],
-                "summary": "Verificar processo",
-                "operationId": "health_health_get",
-                "responses": {
-                    "200": {
-                        "description": "Successful Response",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    }
-                }
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Radar • Pagamentos",
+    "version": "2.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Operação"
+        ],
+        "summary": "Verificar processo",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
             }
-        },
-        "/payments": {
-            "get": {
-                "summary": "Listar últimas 20 análises",
-                "operationId": "recent_payments_get",
-                "responses": {
-                    "200": {
-                        "description": "Successful Response",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    }
-                }
-            },
-            "post": {
-                "summary": "Enfileirar autorização simulada",
-                "operationId": "submit_payments_post",
-                "requestBody": {
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/Request"
-                            }
-                        }
-                    },
-                    "required": true
-                },
-                "responses": {
-                    "202": {
-                        "description": "Successful Response",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Validation Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/HTTPValidationError"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/payments/{key}": {
-            "get": {
-                "summary": "Consultar decisão pelo identificador",
-                "operationId": "status_payments__key__get",
-                "parameters": [
-                    {
-                        "name": "key",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "string",
-                            "format": "uuid",
-                            "title": "Key"
-                        }
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "Successful Response",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Validation Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/HTTPValidationError"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/payments/{key}/review": {
-            "post": {
-                "summary": "Resolver revisão manual",
-                "operationId": "review_payments__key__review_post",
-                "parameters": [
-                    {
-                        "name": "key",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "string",
-                            "format": "uuid",
-                            "title": "Key"
-                        }
-                    }
-                ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/Review"
-                            }
-                        }
-                    }
-                },
-                "responses": {
-                    "200": {
-                        "description": "Successful Response",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Validation Error",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/HTTPValidationError"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+          }
         }
+      }
     },
-    "components": {
-        "schemas": {
-            "HTTPValidationError": {
-                "properties": {
-                    "detail": {
-                        "items": {
-                            "$ref": "#/components/schemas/ValidationError"
-                        },
-                        "type": "array",
-                        "title": "Detail"
-                    }
-                },
-                "type": "object",
-                "title": "HTTPValidationError"
-            },
-            "Request": {
-                "properties": {
-                    "id": {
-                        "type": "string",
-                        "format": "uuid",
-                        "title": "Id"
-                    },
-                    "cents": {
-                        "type": "integer",
-                        "maximum": 10000000.0,
-                        "exclusiveMinimum": 0.0,
-                        "title": "Cents"
-                    },
-                    "device": {
-                        "type": "string",
-                        "enum": [
-                            "novo",
-                            "conhecido"
-                        ],
-                        "title": "Device"
-                    }
-                },
-                "type": "object",
-                "required": [
-                    "id",
-                    "cents",
-                    "device"
-                ],
-                "title": "Request"
-            },
-            "Review": {
-                "properties": {
-                    "decision": {
-                        "type": "string",
-                        "enum": [
-                            "aprovado",
-                            "recusado"
-                        ],
-                        "title": "Decision"
-                    }
-                },
-                "type": "object",
-                "required": [
-                    "decision"
-                ],
-                "title": "Review"
-            },
-            "ValidationError": {
-                "properties": {
-                    "loc": {
-                        "items": {
-                            "anyOf": [
-                                {
-                                    "type": "string"
-                                },
-                                {
-                                    "type": "integer"
-                                }
-                            ]
-                        },
-                        "type": "array",
-                        "title": "Location"
-                    },
-                    "msg": {
-                        "type": "string",
-                        "title": "Message"
-                    },
-                    "type": {
-                        "type": "string",
-                        "title": "Error Type"
-                    },
-                    "input": {
-                        "title": "Input"
-                    },
-                    "ctx": {
-                        "type": "object",
-                        "title": "Context"
-                    }
-                },
-                "type": "object",
-                "required": [
-                    "loc",
-                    "msg",
-                    "type"
-                ],
-                "title": "ValidationError"
+    "/payments": {
+      "get": {
+        "summary": "Listar últimas 20 análises",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
             }
+          }
         }
+      },
+      "post": {
+        "summary": "Enfileirar autorização simulada",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Entrada inválida"
+          },
+          "409": {
+            "description": "Conflito de estado ou chave"
+          }
+        }
+      }
+    },
+    "/payments/{key}": {
+      "get": {
+        "summary": "Consultar decisão pelo identificador",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Entrada inválida"
+          },
+          "404": {
+            "description": "Recurso não encontrado"
+          }
+        }
+      }
+    },
+    "/payments/{key}/review": {
+      "post": {
+        "summary": "Resolver revisão manual",
+        "parameters": [
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Entrada inválida"
+          },
+          "409": {
+            "description": "Conflito de estado ou chave"
+          },
+          "404": {
+            "description": "Recurso não encontrado"
+          }
+        }
+      }
     }
+  },
+  "components": {
+    "schemas": {
+      "Request": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "cents": {
+            "type": "integer",
+            "maximum": 10000000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Cents"
+          },
+          "device": {
+            "type": "string",
+            "enum": [
+              "novo",
+              "conhecido"
+            ],
+            "title": "Device"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "cents",
+          "device"
+        ],
+        "title": "Request"
+      },
+      "Review": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "aprovado",
+              "recusado"
+            ],
+            "title": "Decision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision"
+        ],
+        "title": "Review"
+      }
+    }
+  }
 }

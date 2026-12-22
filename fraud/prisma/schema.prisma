@@ -1,0 +1,14 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model Decision {
+ id String @id
+ score Int
+ reason String
+ state String
+ createdAt DateTime @default(now())
+}

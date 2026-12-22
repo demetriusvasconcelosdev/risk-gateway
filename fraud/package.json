@@ -1,0 +1,23 @@
+{
+  "name": "risk-gateway-fraud",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "test": "npm run build && node --test dist/*.test.js"
+  },
+  "dependencies": {
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "@nestjs/common": "^11",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7",
+    "@prisma/client": "6.19.0",
+    "prisma": "6.19.0",
+    "kafkajs": "^2.2.4"
+  },
+  "devDependencies": {
+    "typescript": "^5.8",
+    "@types/node": "^22"
+  }
+}
