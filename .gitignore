@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+.env.*
+.venv/
+node_modules/
+data/
+*.db*
+*.log
+.DS_Store
+.terraform/
+*.tfstate*
+*.tfvars
+*.tfplan
